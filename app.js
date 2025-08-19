@@ -7,46 +7,16 @@ let newGameBtn = document.getElementById("new-btn");
 
 let turnO = true;
 
-// Dynamically generate win patterns for a 3x3 board
-function generateWinPatterns(size = 3) {
-    const patterns = [];
-
-    // Rows
-    for (let r = 0; r < size; r++) {
-        let row = [];
-        for (let c = 0; c < size; c++) {
-            row.push(r * size + c);
-        }
-        patterns.push(row);
-    }
-
-    // Columns
-    for (let c = 0; c < size; c++) {
-        let col = [];
-        for (let r = 0; r < size; r++) {
-            col.push(r * size + c);
-        }
-        patterns.push(col);
-    }
-
-    // Diagonal top-left to bottom-right
-    let diag1 = [];
-    for (let i = 0; i < size; i++) {
-        diag1.push(i * size + i);
-    }
-    patterns.push(diag1);
-
-    // Diagonal top-right to bottom-left
-    let diag2 = [];
-    for (let i = 0; i < size; i++) {
-        diag2.push(i * size + (size - 1 - i));
-    }
-    patterns.push(diag2);
-
-    return patterns;
-}
-
-const winPatterns = generateWinPatterns(3);
+const winPatterns = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6]
+];
 
 const resetGame = () => {
     turnO = true; // Reset to player O
